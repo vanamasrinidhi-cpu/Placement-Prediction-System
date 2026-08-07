@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Placement Overview</h1>
+
+<!-- KPI Cards -->
+<div class="cards-container">
+    <div class="card"><h3>Total Students</h3><p id="total_students">-</p></div>
+    <div class="card"><h3>Placed</h3><p id="placed_students">-</p></div>
+    <div class="card"><h3>Average CGPA</h3><p id="avg_cgpa">-</p></div>
+    <div class="card"><h3>Avg Salary (LPA)</h3><p id="avg_salary">-</p></div>
+</div>
+
+<!-- Charts -->
+<div class="charts-container">
+    <div class="chart-box"><canvas id="placementPieChart"></canvas></div>
+    <div class="chart-box"><canvas id="cgpaBarChart"></canvas></div>
+</div>
+
+<!-- Data Table (Matching your screenshot) -->
+<h2>Student Records</h2>
+<table>
+    <thead>
+        <tr>
+            <th>StudentID</th>
+            <th>CGPA</th>
+            <th>PlacementStatus</th>
+            <th>Salary Package</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in table_data %}
+        <tr>
+            <td>{{ row.StudentID }}</td>
+            <td>{{ row.CGPA }}</td>
+            <td>{{ row.PlacementStatus }}</td>
+            <td>{{ row["Salary Package"] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
